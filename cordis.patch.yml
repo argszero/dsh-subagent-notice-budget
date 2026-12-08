@@ -1,0 +1,4 @@
+# One row: the budget watches agent/pre-step and caps settlement notices.
+- insert:
+    - id: subagent-notice-budget
+      name: '@argszero/dsh-subagent-notice-budget'

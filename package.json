@@ -1,0 +1,52 @@
+{
+  "name": "@argszero/dsh-subagent-notice-budget",
+  "version": "0.1.0",
+  "description": "Cap a background subagent's settlement notice before it enters the parent's request: the stop reason and the source marker stay, the child's oversized closing text is elided with a counted marker. Answers discussion #15168.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "dsh": ">=0.2.2-rc.5 <0.2.3-0 || >=0.2.3-alpha.4 <0.3.0"
+  },
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/index.d.ts",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/argszero/dsh-subagent-notice-budget.git"
+  },
+  "homepage": "https://github.com/argszero/dsh-subagent-notice-budget#readme",
+  "bugs": {
+    "url": "https://github.com/argszero/dsh-subagent-notice-budget/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "cordis",
+    "plugin",
+    "subagent",
+    "context-window",
+    "agent-loop",
+    "budget"
+  ],
+  "scripts": {
+    "test": "node --test \"test/*.spec.mjs\""
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
