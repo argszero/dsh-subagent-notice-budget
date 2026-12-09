@@ -18,19 +18,29 @@ import {
   sliceText,
 } from '../lib/index.js'
 
-/** The exact dispatch shape of Cordis `waterfall`, reduced to what a test needs. */
+/** The exact dispatch shape of Cordis `waterfall` and `emit`, reduced to what a test needs. */
 function makeContext() {
   const hooks = []
   const registrations = []
+  const observers = []
   const ctx = {
     hooks,
     registrations,
+    observers,
     on(event, callback, options) {
+      if (event === 'session/event') {
+        observers.push(callback)
+        return () => {}
+      }
       assert.equal(event, 'agent/pre-step')
       registrations.push(options)
       if (options?.prepend) hooks.unshift(callback)
       else hooks.push(callback)
       return () => {}
+    },
+    /** Publish one committed session event to every registered observer. */
+    emit(session, event) {
+      for (const observer of observers) observer(session, event)
     },
   }
   return ctx

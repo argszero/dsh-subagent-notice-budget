@@ -1,7 +1,7 @@
 {
   "name": "@argszero/dsh-subagent-notice-budget",
-  "version": "0.1.0",
-  "description": "Cap a background subagent's settlement notice before it enters the parent's request: the stop reason and the source marker stay, the child's oversized closing text is elided with a counted marker. Answers discussion #15168.",
+  "version": "0.2.0",
+  "description": "Cap a background subagent's settlement notice before it enters the parent's request, and tell the parent how many tool calls a child that stopped early had made: the stop reason and the source marker stay, the oversized closing text is elided with a counted marker. Answers discussions #15168 and #15170.",
   "license": "MIT",
   "type": "module",
   "engines": {
